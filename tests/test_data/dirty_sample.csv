@@ -1,0 +1,17 @@
+﻿id,Name,  Age ,City,Salary,Email,Phone Number,Join Date,Department,Is_Active
+1,John Doe,30,New York,50000,john@example.com,555-1234,2023-01-15,IT,true
+2,Jane Smith,25,Los Angeles,60000,jane@example.com,555-5678,2023-02-20,HR,true
+3,Bob Johnson,35,Chicago,,bob@example.com,555-9012,2023-03-10,Finance,true
+4,Alice Brown,,Miami,55000,alice@example.com,555-3456,2023-04-05,Sales,true
+5,Charlie Davis,40,Seattle,70000,charlie@example.com,555-7890,2023-05-12,IT,true
+6,Emma Wilson,28,Boston,48000,emma@example.com,555-2345,23-06-18,Marketing,true
+7,Frank Miller,45,Denver,65000,frank@example.com,555-6789,2023-07-22,HR,true
+8,Grace Lee,32,Atlanta,,grace@example.com,555-0123,2023-08-30,Finance,true
+9,Henry Taylor,29, Phoenix ,58000,henry@example.com,555-4567,30/09/2023,Sales,true
+10,Ivy Clark,38,Dallas,72000,ivy@example.com,555-8901,2023-10-11,IT,true
+11,John Doe,30,New York,50000,john@example.com,555-1234,2023-01-15,IT,true
+12,   Kevin White   ,50,San Francisco,80000,kevin@example.com,555-123-4567,2023-11-25,Marketing,true
+13,Lily Harris,27,Portland,52000,lily@example.com,555-9876,2023-12-01,HR,true
+14,   ,22, Austin ,45000,,invalid-phone,01-12-2023,Sales,false
+15,Oliver King,33,Detroit,62000,oliver@example.com,555-6543,2023-13-45,IT,true
+16,  ,,  ,,,,,

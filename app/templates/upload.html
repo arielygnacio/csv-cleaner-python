@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Cleaner - Procesador de Archivos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-csv"></i> CSV Cleaner Pro</h1>
+            <p class="subtitle">Limpia y procesa tus archivos CSV con un solo clic</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>Arrastra y suelta tu archivo CSV</h3>
+                <p>o haz clic para seleccionar</p>
+                <input type="file" id="fileInput" accept=".csv">
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+
+            <div class="options">
+                <h3><i class="fas fa-sliders-h"></i> Opciones de limpieza</h3>
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="removeDuplicates" checked>
+                        <span>Eliminar filas duplicadas</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="removeEmpty" checked>
+                        <span>Eliminar filas completamente vacías</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="trimSpaces" checked>
+                        <span>Recortar espacios en texto</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="processBtn" class="btn btn-primary" disabled>
+                    <i class="fas fa-magic"></i> Procesar Archivo
+                </button>
+                <button id="statsBtn" class="btn btn-secondary">
+                    <i class="fas fa-chart-bar"></i> Ver Estadísticas
+                </button>
+            </div>
+
+            <div class="result" id="resultArea" style="display: none;">
+                <h3><i class="fas fa-check-circle"></i> Resultado</h3>
+                <p id="resultMessage"></p>
+                <a id="downloadLink" class="btn btn-success" style="display: none;">
+                    <i class="fas fa-download"></i> Descargar Archivo Limpio
+                </a>
+            </div>
+
+            <div class="stats" id="statsArea" style="display: none;">
+                <h3><i class="fas fa-chart-pie"></i> Estadísticas</h3>
+                <div id="statsContent"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>CSV Cleaner Pro v1.0 - Procesamiento avanzado de CSV</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const processBtn = document.getElementById('processBtn');
+            const statsBtn = document.getElementById('statsBtn');
+            const fileInfo = document.getElementById('fileInfo');
+            const resultArea = document.getElementById('resultArea');
+            const resultMessage = document.getElementById('resultMessage');
+            const downloadLink = document.getElementById('downloadLink');
+            const statsArea = document.getElementById('statsArea');
+            const statsContent = document.getElementById('statsContent');
+
+            let currentFile = null;
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                if (e.dataTransfer.files.length) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            function handleFile(file) {
+                if (!file.name.endsWith('.csv')) {
+                    alert('Por favor, sube solo archivos CSV');
+                    return;
+                }
+
+                currentFile = file;
+                fileInfo.innerHTML = `
+                    <i class="fas fa-file-csv"></i>
+                    <strong>${file.name}</strong>
+                    <span>${(file.size / 1024).toFixed(2)} KB</span>
+                `;
+                processBtn.disabled = false;
+                resultArea.style.display = 'none';
+                statsArea.style.display = 'none';
+            }
+
+            // Procesar archivo
+            processBtn.addEventListener('click', async () => {
+                if (!currentFile) return;
+
+                processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+                processBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append('file', currentFile);
+
+                try {
+                    const response = await fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        resultMessage.textContent = result.message;
+                        downloadLink.href = result.download_url;
+                        downloadLink.style.display = 'inline-block';
+                        resultArea.style.display = 'block';
+                    } else {
+                        alert('Error: ' + result.error);
+                    }
+                } catch (error) {
+                    alert('Error al procesar el archivo: ' + error);
+                } finally {
+                    processBtn.innerHTML = '<i class="fas fa-magic"></i> Procesar Archivo';
+                    processBtn.disabled = false;
+                }
+            });
+
+            // Obtener estadísticas
+            statsBtn.addEventListener('click', async () => {
+                if (!currentFile) {
+                    alert('Primero selecciona un archivo CSV');
+                    return;
+                }
+
+                statsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analizando...';
+                statsBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append('file', currentFile);
+
+                try {
+                    const response = await fetch('/api/stats', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const stats = await response.json();
+
+                    if (!stats.error) {
+                        statsContent.innerHTML = `
+                            <div class="stat-grid">
+                                <div class="stat-card">
+                                    <h4><i class="fas fa-table"></i> Filas</h4>
+                                    <p>${stats.rows}</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4><i class="fas fa-columns"></i> Columnas</h4>
+                                    <p>${stats.columns}</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4><i class="fas fa-list"></i> Columnas</h4>
+                                    <ul>${stats.columns_list.map(col => `<li>${col}</li>`).join('')}</ul>
+                                </div>
+                            </div>
+                        `;
+                        statsArea.style.display = 'block';
+                    } else {
+                        alert('Error: ' + stats.error);
+                    }
+                } catch (error) {
+                    alert('Error al obtener estadísticas: ' + error);
+                } finally {
+                    statsBtn.innerHTML = '<i class="fas fa-chart-bar"></i> Ver Estadísticas';
+                    statsBtn.disabled = false;
+                }
+            });
+
+            // Descargar archivo
+            downloadLink.addEventListener('click', () => {
+                // El enlace ya tiene la URL correcta
+            });
+        });
+    </script>
+</body>
+</html>

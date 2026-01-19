@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CSV Cleaner{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h1 class="card-title">
+                    <i class="bi bi-file-earmark-spreadsheet me-2"></i>
+                    CSV Cleaner Dashboard
+                </h1>
+                <p class="card-text">
+                    Herramienta profesional para limpiar, analizar y visualizar datos CSV
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-upload display-4 text-primary mb-3"></i>
+                <h5 class="card-title">Subir Archivo</h5>
+                <p class="card-text">Carga tu archivo CSV para comenzar el análisis</p>
+                <a href="{{ url_for('upload_file') }}" class="btn btn-primary">
+                    <i class="bi bi-upload me-1"></i> Subir CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-graph-up display-4 text-success mb-3"></i>
+                <h5 class="card-title">Visualizar Datos</h5>
+                <p class="card-text">Explora y visualiza tus datos con gráficos interactivos</p>
+                <button class="btn btn-success" onclick="loadSampleData()">
+                    <i class="bi bi-eye me-1"></i> Ver Demostración
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-download display-4 text-info mb-3"></i>
+                <h5 class="card-title">Descargar Reportes</h5>
+                <p class="card-text">Genera reportes completos en diferentes formatos</p>
+                <button class="btn btn-info" onclick="generateReport()">
+                    <i class="bi bi-file-earmark-text me-1"></i> Generar Reporte
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="col-12 mb-4">
+        <h3 class="mb-3">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Estadísticas Rápidas
+        </h3>
+        <div class="row" id="stats-cards">
+            <!-- Se llenará con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Data Visualization -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-bar-chart me-2"></i>
+                    Visualización de Datos
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="visualization-container">
+                    <p class="text-muted text-center">
+                        Sube un archivo CSV para ver visualizaciones
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Actividad Reciente
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group" id="recent-activity">
+                    <!-- Se llenará con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Consejos Rápidos
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Tip #1:</strong> Siempre revisa los valores nulos antes de limpiar
+                </div>
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <strong>Tip #2:</strong> Elimina duplicados para mejorar la calidad de datos
+                </div>
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Tip #3:</strong> Estandariza formatos de fecha para análisis consistentes
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Cargar datos de ejemplo
+function loadSampleData() {
+    alert('Cargando datos de demostración...');
+    // Aquí implementar carga de datos de ejemplo
+}
+
+// Generar reporte
+function generateReport() {
+    alert('Generando reporte...');
+    // Aquí implementar generación de reporte
+}
+
+// Actualizar estadísticas
+function updateStats() {
+    fetch('/api/stats')
+        .then(response => response.json())
+        .then(data => {
+            const statsContainer = document.getElementById('stats-cards');
+            statsContainer.innerHTML = `
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2">Archivos Procesados</h6>
+                            <h2 class="card-title">${data.files_processed || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2">Filas Limpiadas</h6>
+                            <h2 class="card-title">${data.rows_cleaned || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2">Duplicados Eliminados</h6>
+                            <h2 class="card-title">${data.duplicates_removed || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2">Nulos Rellenados</h6>
+                            <h2 class="card-title">${data.nulls_filled || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+}
+
+// Inicializar dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    updateStats();
+});
+</script>
+{% endblock %}

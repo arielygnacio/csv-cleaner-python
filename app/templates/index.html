@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Principal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-file-csv me-3"></i>CSV Cleaner Dashboard
+                </h1>
+                <p class="lead mb-4">
+                    Herramienta profesional para limpiar, analizar y visualizar datos CSV. 
+                    Transforma tus datos desordenados en información valiosa con un solo clic.
+                </p>
+                <a href="#upload" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-upload me-2"></i>Comenzar Ahora
+                </a>
+                <a href="#features" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-play-circle me-2"></i>Ver Demostración
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" 
+                     alt="Data Analysis" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Características Principales</h2>
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-upload fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">Subir Archivo</h4>
+                        <p class="card-text">
+                            Carga tu archivo CSV para comenzar el análisis. Soporta archivos de hasta 100MB.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-info">CSV</span>
+                            <span class="badge bg-info">Excel</span>
+                            <span class="badge bg-info">JSON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-chart-line fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">Visualizar Datos</h4>
+                        <p class="card-text">
+                            Explora y visualiza tus datos con gráficos interactivos y dashboards en tiempo real.
+                        </p>
+                        <a href="#visualize" class="btn btn-outline-success mt-2">
+                            <i class="fas fa-eye me-1"></i>Ver Demostración
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-file-download fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="card-title">Descargar Reportes</h4>
+                        <p class="card-text">
+                            Genera reportes completos en diferentes formatos: PDF, Excel, CSV y más.
+                        </p>
+                        <button class="btn btn-outline-warning mt-2" data-bs-toggle="modal" data-bs-target="#reportModal">
+                            <i class="fas fa-download me-1"></i>Generar Reporte
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upload Section -->
+<section id="upload" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Subir y Procesar CSV</h2>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <!-- Área de Upload -->
+                        <div class="upload-area text-center p-4 mb-4" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt fa-4x text-muted mb-3"></i>
+                            <h4>Arrastra y suelta tu archivo aquí</h4>
+                            <p class="text-muted">o haz clic para seleccionar un archivo CSV</p>
+                            <input type="file" id="csvFile" class="d-none" accept=".csv">
+                            <button class="btn btn-primary btn-lg mt-3" onclick="document.getElementById('csvFile').click()">
+                                <i class="fas fa-folder-open me-2"></i>Seleccionar Archivo
+                            </button>
+                        </div>
+                        
+                        <!-- Información del archivo -->
+                        <div id="fileInfo" class="d-none">
+                            <div class="alert alert-info">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-file-csv me-2"></i>
+                                        <strong id="fileName"></strong>
+                                        <span id="fileSize" class="text-muted ms-2"></span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="clearFile()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Opciones de procesamiento -->
+                        <div class="options-section mb-4">
+                            <h5 class="mb-3"><i class="fas fa-sliders-h me-2"></i>Opciones de Procesamiento</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="optDuplicates" checked>
+                                        <label class="form-check-label" for="optDuplicates">
+                                            Eliminar duplicados
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="optEmpty" checked>
+                                        <label class="form-check-label" for="optEmpty">
+                                            Eliminar filas vacías
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="optTrim" checked>
+                                        <label class="form-check-label" for="optTrim">
+                                            Recortar espacios
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="optEncoding">
+                                        <label class="form-check-label" for="optEncoding">
+                                            Corregir encoding
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Botones de acción -->
+                        <div class="text-center">
+                            <button id="processBtn" class="btn btn-success btn-lg me-3" disabled>
+                                <i class="fas fa-magic me-2"></i>Procesar Archivo
+                            </button>
+                            <button id="analyzeBtn" class="btn btn-info btn-lg">
+                                <i class="fas fa-chart-bar me-2"></i>Analizar Datos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Resultados -->
+<div id="resultsSection" class="d-none">
+    <div class="container mt-5">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-check-circle me-2"></i>Procesamiento Completado</h4>
+            </div>
+            <div class="card-body">
+                <div id="resultsContent"></div>
+                <div class="text-center mt-4">
+                    <a id="downloadBtn" class="btn btn-primary btn-lg me-3" href="#" download>
+                        <i class="fas fa-download me-2"></i>Descargar CSV Limpio
+                    </a>
+                    <button class="btn btn-outline-primary btn-lg" onclick="showStats()">
+                        <i class="fas fa-chart-pie me-2"></i>Ver Estadísticas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Reportes -->
+<div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Generar Reporte</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Selecciona el formato del reporte:</p>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-file-pdf me-2"></i>PDF
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-success w-100">
+                            <i class="fas fa-file-excel me-2"></i>Excel
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-info w-100">
+                            <i class="fas fa-file-csv me-2"></i>CSV
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-warning w-100">
+                            <i class="fas fa-file-word me-2"></i>Word
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Tu lógica JavaScript aquí
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('csvFile');
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInfo = document.getElementById('fileInfo');
+    const processBtn = document.getElementById('processBtn');
+    
+    // Manejar selección de archivo
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            const file = e.target.files[0];
+            showFileInfo(file);
+        }
+    });
+    
+    // Drag and drop
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            showFileInfo(e.dataTransfer.files[0]);
+        }
+    });
+    
+    function showFileInfo(file) {
+        if (!file.name.endsWith('.csv')) {
+            alert('Por favor, selecciona un archivo CSV');
+            return;
+        }
+        
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent = `(${(file.size / 1024).toFixed(1)} KB)`;
+        
+        fileInfo.classList.remove('d-none');
+        processBtn.disabled = false;
+    }
+    
+    window.clearFile = function() {
+        fileInput.value = '';
+        fileInfo.classList.add('d-none');
+        processBtn.disabled = true;
+    };
+    
+    // Procesar archivo
+    processBtn.addEventListener('click', async function() {
+        if (!fileInput.files[0]) return;
+        
+        // Tu lógica de procesamiento aquí
+        alert('Procesando archivo...');
+    });
+});
+</script>
+{% endblock %}
